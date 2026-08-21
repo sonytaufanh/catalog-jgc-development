@@ -1,0 +1,3 @@
+cluster_name,category_name,block_unit,price,status,promo,is_best_deal,stock_status,luas_tanah,luas_bangunan,floor,bedroom,bedroom_bonus,bathroom,bathroom_bonus,kitchen,living_room,ruang_keluarga,carport,electricity,sumber_air,furnished,view_direction,luas_unit,tower,balkon,parkir,parkir_bayar,panjang_tanah,lebar_tanah,kontur_tanah,bentuk_tanah,building_length,ruang_usaha,map_embed_code
+"Florence Village","L5 Hook",A1,1250000000,published,"Free DP|Free BPHTB",1,ready_stock,90,63,2,3,1,2,1,1,1,1,2,2200,PDAM,,Timur,,,,,,,,,,,,
+"Cleon Park",Studio,,1200000000,published,"Free DP",1,available,,,10,0,0,1,0,1,0,0,0,2200,,"Semi Furnished",Utara,23,"Tower A",Ada,Ada,Bayar,,,,,,,

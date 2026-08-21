@@ -1,0 +1,46 @@
+/node_modules
+/public/hot
+/public/storage
+/public/web_files/sodaqo/*
+/public/web_files/news/*
+/public/web_files/summernote/*
+/public/web_files/payment_merchant/*
+/public/web_files/truck/*
+/public/web_files/donasi/*
+/public/web_files/user_donation/*
+/public/web_files/expenses/*
+/public/web_files/fasilitas_image/*
+/public/web_files/user_profile/*
+/public/web_files/doc/*
+/public/web_files/ktp/*
+/public/web_files/pengajuan/*
+/storage/*.key
+/vendor
+.env
+.env.backup
+.phpunit.result.cache
+docker-compose.override.yml
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+/.idea
+/.vscode
+
+# OS generated files
+.DS_Store
+**/.DS_Store
+Thumbs.db
+
+# Debug & Cache (should never be committed)
+/storage/debugbar/*
+!/storage/debugbar/.gitignore
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitignore
+/storage/framework/views/*
+!/storage/framework/views/.gitignore
+/bootstrap/cache/*.php
+
+# Temporary/personal files
+*.txt
+!README.md
