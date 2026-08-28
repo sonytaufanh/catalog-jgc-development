@@ -1,3 +1,12 @@
+@php
+    $kprConfig = json_decode(\App\Models\CatalogSetting::get('kpr_config', json_encode([
+        'dp' => ['min' => 5, 'max' => 100, 'default' => 5],
+        'jangkaWaktu' => ['min' => 3, 'max' => 30, 'default' => 3],
+        'periodeBunga' => ['min' => 1, 'max' => 5, 'default' => 1],
+        'sukuBungaTetap' => ['min' => 0, 'max' => 15, 'default' => 4, 'step' => 0.1],
+        'sukuBungaFloating' => ['min' => 0, 'max' => 15, 'default' => 11, 'step' => 0.1],
+    ])), true);
+@endphp
 <!DOCTYPE html>
 <html lang="id">
 
@@ -1104,8 +1113,8 @@
 
                             <!-- Kolom persen -->
                             <div class="relative w-24">
-                                <input id="input-percentage" type="text" min="5" max="100"
-                                    value="5"
+                                <input id="input-percentage" type="text" min="{{ $kprConfig['dp']['min'] }}" max="{{ $kprConfig['dp']['max'] }}"
+                                    value="{{ $kprConfig['dp']['default'] }}"
                                     class="w-full h-10 pl-3 pr-10 rounded border border-black 
                 bg-white 
                 text-black 
@@ -1120,13 +1129,14 @@
 
                         <!-- Slider DP -->
                         <div class="relative mt-2">
-                            <input id="range-slider" type="range" min="5" max="100" value="5"
+                            <input id="range-slider" type="range" min="{{ $kprConfig['dp']['min'] }}" max="{{ $kprConfig['dp']['max'] }}" value="{{ $kprConfig['dp']['default'] }}"
                                 class="w-full h-2 bg-emerald-100 rounded-lg appearance-none cursor-pointer slider" />
                             <div class="flex justify-between text-stone-300 text-sm mt-1">
-                                <span>5%</span>
-                                <span>100%</span>
+                                <span>{{ $kprConfig['dp']['min'] }}%</span>
+                                <span>{{ $kprConfig['dp']['max'] }}%</span>
                             </div>
                         </div>
+                        <div id="dp-hint" class="d-none mt-2 text-sm text-red-500 font-medium"></div>
                     </div>
 
                     <!-- Jangka Waktu KPR -->
@@ -1136,8 +1146,8 @@
                         <!-- Kolom persen -->
                         <div class="flex items-center gap-2 mb-2">
                             <div class="relative w-full">
-                                <input id="input-kpr-duration" type="number" min="3" max="30"
-                                    value="3"
+                                <input id="input-kpr-duration" type="number" min="{{ $kprConfig['jangkaWaktu']['min'] }}" max="{{ $kprConfig['jangkaWaktu']['max'] }}"
+                                    value="{{ $kprConfig['jangkaWaktu']['default'] }}"
                                     class="w-full h-10 pl-3 pr-12 rounded border border-black 
                 bg-white text-black text-base font-normal font-['Poppins'] focus:outline-none focus:ring-2 focus:ring-emerald-500" />
 
@@ -1151,12 +1161,12 @@
 
                         <!-- Slider -->
                         <div class="relative mt-2">
-                            <input id="range-slider-kpr" type="range" min="3" max="30"
-                                value="3"
+                            <input id="range-slider-kpr" type="range" min="{{ $kprConfig['jangkaWaktu']['min'] }}" max="{{ $kprConfig['jangkaWaktu']['max'] }}"
+                                value="{{ $kprConfig['jangkaWaktu']['default'] }}"
                                 class="w-full h-2 bg-[#448352] rounded-lg appearance-none cursor-pointer slider" />
                             <div class="flex justify-between text-stone-300 text-sm mt-1">
-                                <span>3 Tahun</span>
-                                <span>30 Tahun</span>
+                                <span>{{ $kprConfig['jangkaWaktu']['min'] }} Tahun</span>
+                                <span>{{ $kprConfig['jangkaWaktu']['max'] }} Tahun</span>
                             </div>
                         </div>
                     </div>
@@ -1168,8 +1178,8 @@
 
                         <div class="flex items-center gap-2 mb-2">
                             <div class="relative w-full">
-                                <input id="input-kredit-fixed-duration" type="number" min="1" max="5"
-                                    value="1"
+                                <input id="input-kredit-fixed-duration" type="number" min="{{ $kprConfig['periodeBunga']['min'] }}" max="{{ $kprConfig['periodeBunga']['max'] }}"
+                                    value="{{ $kprConfig['periodeBunga']['default'] }}"
                                     class="w-full h-10 pl-3 pr-12 rounded border border-black 
                 bg-white text-black text-base font-normal font-['Poppins'] focus:outline-none focus:ring-2 focus:ring-emerald-500" />
                                 <div class="absolute inset-y-0 right-0 flex items-center">
@@ -1181,12 +1191,12 @@
 
                         <!-- Slider -->
                         <div class="relative mt-2">
-                            <input id="range-slider-fixed-duration" type="range" min="1" max="5"
-                                value="1"
+                            <input id="range-slider-fixed-duration" type="range" min="{{ $kprConfig['periodeBunga']['min'] }}" max="{{ $kprConfig['periodeBunga']['max'] }}"
+                                value="{{ $kprConfig['periodeBunga']['default'] }}"
                                 class="w-full h-2 bg-[#448352] rounded-lg appearance-none cursor-pointer slider" />
                             <div class="flex justify-between text-stone-300 text-sm mt-1">
-                                <span>1 Tahun</span>
-                                <span>5 Tahun</span>
+                                <span>{{ $kprConfig['periodeBunga']['min'] }} Tahun</span>
+                                <span>{{ $kprConfig['periodeBunga']['max'] }} Tahun</span>
                             </div>
                         </div>
                     </div>
@@ -1198,8 +1208,8 @@
                         <!-- Kolom persen -->
                         <div class="flex items-center gap-2 mb-2">
                             <div class="relative w-full">
-                                <input id="input-percentage-fixed-rate" type="number" min="0" max="15"
-                                    step="0.1" value="4"
+                                <input id="input-percentage-fixed-rate" type="number" min="{{ $kprConfig['sukuBungaTetap']['min'] }}" max="{{ $kprConfig['sukuBungaTetap']['max'] }}"
+                                    step="{{ $kprConfig['sukuBungaTetap']['step'] }}" value="{{ $kprConfig['sukuBungaTetap']['default'] }}"
                                     class="w-full h-10 pl-3 pr-10 rounded border border-black 
                 bg-white text-black text-base font-normal font-['Poppins'] focus:outline-none focus:ring-2 focus:ring-emerald-500" />
                                 <div class="absolute inset-y-0 right-0 flex items-center">
@@ -1211,12 +1221,12 @@
 
                         <!-- Slider -->
                         <div class="relative mt-2">
-                            <input id="range-slider-fixed-rate" type="range" min="0" max="15"
-                                value="4"
+                            <input id="range-slider-fixed-rate" type="range" min="{{ $kprConfig['sukuBungaTetap']['min'] }}" max="{{ $kprConfig['sukuBungaTetap']['max'] }}"
+                                value="{{ $kprConfig['sukuBungaTetap']['default'] }}"
                                 class="w-full h-2 bg-[#448352] rounded-lg appearance-none cursor-pointer slider" />
                             <div class="flex justify-between text-stone-300 text-sm mt-1">
-                                <span>0%</span>
-                                <span>15%</span>
+                                <span>{{ $kprConfig['sukuBungaTetap']['min'] }}%</span>
+                                <span>{{ $kprConfig['sukuBungaTetap']['max'] }}%</span>
                             </div>
                         </div>
                     </div>
@@ -1229,8 +1239,8 @@
                         <!-- Kolom persen -->
                         <div class="flex items-center gap-2 mb-2">
                             <div class="relative w-full">
-                                <input id="input-percentage-floating-rate" type="number" min="0"
-                                    max="15" step="0.1" value="11"
+                                <input id="input-percentage-floating-rate" type="number" min="{{ $kprConfig['sukuBungaFloating']['min'] }}"
+                                    max="{{ $kprConfig['sukuBungaFloating']['max'] }}" step="{{ $kprConfig['sukuBungaFloating']['step'] }}" value="{{ $kprConfig['sukuBungaFloating']['default'] }}"
                                     class="w-full h-10 pl-3 pr-10 rounded border border-black 
                 bg-white text-black text-base font-normal font-['Poppins'] focus:outline-none focus:ring-2 focus:ring-emerald-500" />
                                 <div class="absolute inset-y-0 right-0 flex items-center">
@@ -1242,12 +1252,12 @@
 
                         <!-- Slider -->
                         <div class="relative mt-2">
-                            <input id="range-slider-floating-rate" type="range" min="0" max="15"
-                                value="11"
+                            <input id="range-slider-floating-rate" type="range" min="{{ $kprConfig['sukuBungaFloating']['min'] }}" max="{{ $kprConfig['sukuBungaFloating']['max'] }}"
+                                value="{{ $kprConfig['sukuBungaFloating']['default'] }}"
                                 class="w-full h-2 bg-[#448352] rounded-lg appearance-none cursor-pointer slider" />
                             <div class="flex justify-between text-stone-300 text-sm mt-1">
-                                <span>0%</span>
-                                <span>15%</span>
+                                <span>{{ $kprConfig['sukuBungaFloating']['min'] }}%</span>
+                                <span>{{ $kprConfig['sukuBungaFloating']['max'] }}%</span>
                             </div>
                         </div>
                     </div>
@@ -1322,6 +1332,7 @@
     </script>
 
     <script>
+        const kprConfig = @json($kprConfig);
         const inputRange = document.getElementById('range-slider');
         const inputRp = document.getElementById('input-rp');
         const inputPercentage = document.getElementById('input-percentage');
@@ -1353,8 +1364,8 @@
 
         function updateFromInputPercentage() {
             let persen = parseInt(inputPercentage.value) || 0;
-            if (persen < 5) persen = 5;
-            if (persen > 100) persen = 100;
+            if (persen < kprConfig.dp.min) persen = kprConfig.dp.min;
+            if (persen > kprConfig.dp.max) persen = kprConfig.dp.max;
             inputPercentage.value = persen;
             inputRange.value = persen;
             updateDPDisplay(persen);
@@ -1399,30 +1410,28 @@
             document.execCommand('insertText', false, numeric);
         });
 
-        // Update persentase & slider saat nominal DP diketik langsung
+        // Update persentase & slider saat nominal DP diketik langsung (tanpa clamp, biar user bisa bebas ketik)
         inputRp.addEventListener('input', function() {
             const numeric = parseInt(this.value.replace(/[^\d]/g, '')) || 0;
             const harga = getHarga();
             let persen = harga > 0 ? Math.round((numeric / harga) * 100) : 0;
 
-            if (persen < 5) {
-                persen = 5;
-            }
-            if (persen > 100) {
-                persen = 100;
-            }
+            if (persen > kprConfig.dp.max) persen = kprConfig.dp.max;
 
-            const clampedNominal = calculateDP(persen, harga);
             inputPercentage.value = persen;
             inputRange.value = persen;
-            this.value = formatCurrency(clampedNominal);
+
+            // Format tampilan tanpa mengubah nominal yang sedang diketik
+            if (numeric > 0) {
+                this.value = formatCurrency(numeric);
+            }
         });
 
-        // Enforce 5-100 saat field kehilangan fokus
+        // Enforce min-max saat field kehilangan fokus
         inputPercentage.addEventListener('blur', function() {
             let persen = parseInt(this.value) || 0;
-            if (persen < 5) persen = 5;
-            if (persen > 100) persen = 100;
+            if (persen < kprConfig.dp.min) persen = kprConfig.dp.min;
+            if (persen > kprConfig.dp.max) persen = kprConfig.dp.max;
             this.value = persen;
             inputRange.value = persen;
             updateDPDisplay(persen);
@@ -1432,12 +1441,26 @@
             const numeric = parseInt(this.value.replace(/[^\d]/g, '')) || 0;
             const harga = getHarga();
             let persen = harga > 0 ? Math.round((numeric / harga) * 100) : 0;
-            if (persen < 5) persen = 5;
-            if (persen > 100) persen = 100;
+            let clamped = false;
+            if (persen < kprConfig.dp.min) { persen = kprConfig.dp.min; clamped = true; }
+            if (persen > kprConfig.dp.max) { persen = kprConfig.dp.max; clamped = true; }
             const clampedNominal = calculateDP(persen, harga);
             this.value = formatCurrency(clampedNominal);
             inputPercentage.value = persen;
             inputRange.value = persen;
+
+            if (clamped) {
+                const minNominal = calculateDP(kprConfig.dp.min, harga);
+                const maxNominal = calculateDP(kprConfig.dp.max, harga);
+                this.classList.add('ring-2', 'ring-red-400');
+                setTimeout(() => this.classList.remove('ring-2', 'ring-red-400'), 1500);
+                const hint = document.getElementById('dp-hint');
+                if (hint) {
+                    hint.textContent = 'DP minimal ' + kprConfig.dp.min + '% (Rp ' + formatCurrency(minNominal) + '), maksimal ' + kprConfig.dp.max + '% (Rp ' + formatCurrency(maxNominal) + ')';
+                    hint.classList.remove('d-none');
+                    setTimeout(() => hint.classList.add('d-none'), 3000);
+                }
+            }
         });
 
         inputRange.addEventListener('input', updateFromSlider);
@@ -1462,8 +1485,8 @@
         inputFixedRate.addEventListener("input", function() {
             let value = parseFloat(inputFixedRate.value); // Ambil nilai dari input
             // Batasi nilai agar sesuai dengan rentang slider
-            if (value < 0) value = 0;
-            if (value > 15) value = 15;
+            if (value < kprConfig.sukuBungaTetap.min) value = kprConfig.sukuBungaTetap.min;
+            if (value > kprConfig.sukuBungaTetap.max) value = kprConfig.sukuBungaTetap.max;
             inputFixedRate.value = value; // Update nilai input
             sliderFixedRate.value = value; // Update slider dengan nilai input
         });
@@ -1479,8 +1502,9 @@
 
         // Fungsi untuk memperbarui max slider berdasarkan nilai Jangka Waktu KPR
         function updateKreditFixedOptions(jangkaWaktuKpr) {
-            const maxDuration = (jangkaWaktuKpr >= 6) ? 5 : Math.max(1, jangkaWaktuKpr - 2);
+            const maxDuration = (jangkaWaktuKpr >= kprConfig.periodeBunga.max + 1) ? kprConfig.periodeBunga.max : Math.max(kprConfig.periodeBunga.min, jangkaWaktuKpr - 2);
             sliderKreditFixed.max = maxDuration;
+            inputKreditFixed.max = maxDuration;
             if (parseInt(inputKreditFixed.value) > maxDuration) {
                 inputKreditFixed.value = maxDuration;
                 sliderKreditFixed.value = maxDuration;
@@ -1492,6 +1516,17 @@
             inputKreditFixed.value = sliderKreditFixed.value;
         });
 
+        // Clamp input value saat user ketik langsung
+        inputKreditFixed.addEventListener("input", function() {
+            let value = parseInt(inputKreditFixed.value);
+            if (isNaN(value)) return;
+            let maxVal = parseInt(sliderKreditFixed.max);
+            if (value < kprConfig.periodeBunga.min) value = kprConfig.periodeBunga.min;
+            if (value > maxVal) value = maxVal;
+            inputKreditFixed.value = value;
+            sliderKreditFixed.value = value;
+        });
+
         // Update input dan slider saat slider Jangka Waktu KPR digeser
         sliderKpr.addEventListener("input", function() {
             inputKpr.value = sliderKpr.value;
@@ -1501,8 +1536,8 @@
         // Update slider dan max saat input Jangka Waktu KPR diganti
         inputKpr.addEventListener("input", function() {
             let value = parseInt(inputKpr.value);
-            if (value < 3) value = 3;
-            if (value > 30) value = 30;
+            if (value < kprConfig.jangkaWaktu.min) value = kprConfig.jangkaWaktu.min;
+            if (value > kprConfig.jangkaWaktu.max) value = kprConfig.jangkaWaktu.max;
             inputKpr.value = value;
             sliderKpr.value = value;
             updateKreditFixedOptions(value);
@@ -1519,8 +1554,8 @@
         const inputFloatingRate = document.getElementById("input-percentage-floating-rate");
 
         // Set nilai default saat halaman dimuat
-        sliderFloatingRate.value = 11; // Set nilai slider default
-        inputFloatingRate.value = 11; // Set nilai input default
+        sliderFloatingRate.value = kprConfig.sukuBungaFloating.default; // Set nilai slider default
+        inputFloatingRate.value = kprConfig.sukuBungaFloating.default; // Set nilai input default
 
         // Update input value saat slider digeser
         sliderFloatingRate.addEventListener("input", function() {
@@ -1531,8 +1566,8 @@
         inputFloatingRate.addEventListener("input", function() {
             let value = parseFloat(inputFloatingRate.value); // Ambil nilai dari input
             // Batasi nilai agar sesuai dengan rentang slider
-            if (value < 0) value = 0;
-            if (value > 15) value = 15;
+            if (value < kprConfig.sukuBungaFloating.min) value = kprConfig.sukuBungaFloating.min;
+            if (value > kprConfig.sukuBungaFloating.max) value = kprConfig.sukuBungaFloating.max;
             inputFloatingRate.value = value; // Update nilai input
             sliderFloatingRate.value = value; // Update slider dengan nilai input
         });
@@ -1545,8 +1580,8 @@
         const inputKpr = document.getElementById("input-kpr-duration");
 
         // Set nilai awal
-        sliderKpr.value = 3;
-        inputKpr.value = 3;
+        sliderKpr.value = kprConfig.jangkaWaktu.default;
+        inputKpr.value = kprConfig.jangkaWaktu.default;
 
         // Update input value saat slider digeser
         sliderKpr.addEventListener("input", function() {
@@ -1557,8 +1592,8 @@
         inputKpr.addEventListener("input", function() {
             let value = parseFloat(inputKpr.value); // Ambil nilai dari input
             // Batasi nilai agar sesuai dengan rentang slider
-            if (value < 3) value = 3;
-            if (value > 30) value = 30;
+            if (value < kprConfig.jangkaWaktu.min) value = kprConfig.jangkaWaktu.min;
+            if (value > kprConfig.jangkaWaktu.max) value = kprConfig.jangkaWaktu.max;
             inputKpr.value = value; // Update nilai input
             sliderKpr.value = value; // Update slider dengan nilai input
         });
@@ -1595,8 +1630,8 @@
             const persenDP = parseFloat(document.getElementById('input-percentage').value);
 
             // Validasi input
-            if (isNaN(hargaProperti) || isNaN(persenDP) || persenDP < 5 || persenDP > 100) {
-                alert("Masukkan angka yang valid untuk harga dan DP. Minimal DP 5%.");
+            if (isNaN(hargaProperti) || isNaN(persenDP) || persenDP < kprConfig.dp.min || persenDP > kprConfig.dp.max) {
+                alert(`Masukkan angka yang valid untuk harga dan DP. Minimal DP ${kprConfig.dp.min}%.`);
                 return; // Berhenti jika ada input yang tidak valid
             }
 
@@ -1912,8 +1947,8 @@
         document.getElementById('generate-button').addEventListener('click', function() {
             const jangkaWaktuKpr = parseInt(document.getElementById('input-kpr-duration').value);
 
-            if (isNaN(jangkaWaktuKpr) || jangkaWaktuKpr < 3 || jangkaWaktuKpr > 30) {
-                alert("Masukkan jangka waktu KPR yang valid (antara 3 hingga 30 tahun).");
+            if (isNaN(jangkaWaktuKpr) || jangkaWaktuKpr < kprConfig.jangkaWaktu.min || jangkaWaktuKpr > kprConfig.jangkaWaktu.max) {
+                alert(`Masukkan jangka waktu KPR yang valid (antara ${kprConfig.jangkaWaktu.min} hingga ${kprConfig.jangkaWaktu.max} tahun).`);
                 return;
             }
 

@@ -88,7 +88,7 @@
 
             {{-- PROYEK --}}
             <div class="proyek flex flex-col">
-                <label class="text-black font-medium mb-2 font-poppins" for="proyek">Proyek</label>
+                <label class="text-black font-medium mb-2 font-poppins" for="proyek">Jenis Property</label>
 
                 <div class="relative border border-black rounded-md">
                     <span class="absolute inset-y-0 left-0 flex items-center px-2 py-2 bg-cari rounded-l-md">
@@ -97,7 +97,7 @@
 
                     <button id="dropdownProyek"
                         class="font-poppins inline-flex justify-between w-full px-4 py-2 text-black text-sm rounded-md focus:outline-none shadow-md">
-                        <span id="dropdownTextProyek" class="pl-8">Semua Proyek</span>
+                        <span id="dropdownTextProyek" class="pl-8">Semua Jenis Property</span>
 
                         <svg id="dropdownIconProyek"
                             class="w-4 h-4 ml-2 mt-1 transform transition-transform duration-300"
@@ -109,7 +109,7 @@
                     <ul id="dropdownMenuProyek"
                         class="absolute right-0 mt-2 w-full bg-white border border-gray-300 rounded-md shadow-lg opacity-0 invisible transition-opacity duration-300 z-50">
                         <li class="px-4 py-2 text-black hover:bg-cari hover:text-white cursor-pointer"
-                            data-value="Semua Proyek">Semua Proyek</li>
+                            data-value="Semua Jenis Property">Semua Jenis Property</li>
                         <li class="px-4 py-2 text-black hover:bg-cari hover:text-white cursor-pointer"
                             data-value="Perumahan">Perumahan</li>
                         <li class="px-4 py-2 text-black hover:bg-cari hover:text-white cursor-pointer"

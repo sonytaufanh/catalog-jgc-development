@@ -15,8 +15,8 @@ use Illuminate\Support\Facades\Route;
 */
 
 // Catalog API
-Route::get('/our-clients', [App\Http\Controllers\MyProfileClientController::class, 'getClientList']);
-Route::get('/find-id-by-slug', [App\Http\Controllers\MyBrandContentController::class, 'find']);
+// Route::get('/our-clients', [App\Http\Controllers\MyProfileClientController::class, 'getClientList']);
+// Route::get('/find-id-by-slug', [App\Http\Controllers\MyBrandContentController::class, 'find']);
 
 // Share link API
 Route::get('/sales', function () {

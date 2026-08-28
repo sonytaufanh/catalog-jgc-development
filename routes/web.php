@@ -182,7 +182,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::prefix('cms')->group(function () {
 
             // ✅ FIX #1: Tambahkan 'use' untuk FasilitasTransactionController
-            Route::resource('fasilitas-transactions', App\Http\Controllers\FasilitasTransactionController::class);
+            Route::resource('fasilitas-transactions', 'FasilitasTransactionController');
 
             Route::prefix("manage-product")->group(function () {
                 // Cluster management (new flow)
@@ -316,17 +316,80 @@ Route::group(['middleware' => ['auth']], function () {
         });
     });
 
-    // E-Catalog Settings (disclaimer, etc.)
+    // E-Catalog Settings (disclaimer, KPR config, etc.)
     Route::prefix('cms/settings')->group(function () {
         Route::get('/', function () {
             $disclaimer = \App\Models\CatalogSetting::get('price_disclaimer', '');
-            return view('cms.settings', compact('disclaimer'));
+            $kprConfig = json_decode(\App\Models\CatalogSetting::get('kpr_config', json_encode([
+                'dp' => ['min' => 5, 'max' => 100, 'default' => 5],
+                'jangkaWaktu' => ['min' => 3, 'max' => 30, 'default' => 3],
+                'periodeBunga' => ['min' => 1, 'max' => 5, 'default' => 1],
+                'sukuBungaTetap' => ['min' => 0, 'max' => 15, 'default' => 4, 'step' => 0.1],
+                'sukuBungaFloating' => ['min' => 0, 'max' => 15, 'default' => 11, 'step' => 0.1],
+            ])), true);
+            return view('cms.settings', compact('disclaimer', 'kprConfig'));
         })->name('cms.settings');
+
         Route::post('/disclaimer', function (\Illuminate\Http\Request $request) {
             $request->validate(['price_disclaimer' => 'nullable|string|max:1000']);
             \App\Models\CatalogSetting::set('price_disclaimer', $request->price_disclaimer, auth()->id());
             return back()->with('success', 'Disclaimer berhasil diperbarui.');
         })->name('cms.settings.disclaimer');
+
+        Route::post('/kpr', function (\Illuminate\Http\Request $request) {
+            $request->validate([
+                'dp_min' => 'required|numeric|min:0|max:100',
+                'dp_max' => 'required|numeric|min:0|max:100',
+                'dp_default' => 'required|numeric|min:0|max:100',
+                'jangka_waktu_min' => 'required|integer|min:1|max:30',
+                'jangka_waktu_max' => 'required|integer|min:1|max:30',
+                'jangka_waktu_default' => 'required|integer|min:1|max:30',
+                'periode_bunga_min' => 'required|integer|min:1|max:10',
+                'periode_bunga_max' => 'required|integer|min:1|max:10',
+                'periode_bunga_default' => 'required|integer|min:1|max:10',
+                'suku_bunga_tetap_min' => 'required|numeric|min:0|max:100',
+                'suku_bunga_tetap_max' => 'required|numeric|min:0|max:100',
+                'suku_bunga_tetap_default' => 'required|numeric|min:0|max:100',
+                'suku_bunga_tetap_step' => 'required|numeric|min:0.01|max:10',
+                'suku_bunga_floating_min' => 'required|numeric|min:0|max:100',
+                'suku_bunga_floating_max' => 'required|numeric|min:0|max:100',
+                'suku_bunga_floating_default' => 'required|numeric|min:0|max:100',
+                'suku_bunga_floating_step' => 'required|numeric|min:0.01|max:10',
+            ]);
+
+            $kprConfig = [
+                'dp' => [
+                    'min' => (float) $request->dp_min,
+                    'max' => (float) $request->dp_max,
+                    'default' => (float) $request->dp_default,
+                ],
+                'jangkaWaktu' => [
+                    'min' => (int) $request->jangka_waktu_min,
+                    'max' => (int) $request->jangka_waktu_max,
+                    'default' => (int) $request->jangka_waktu_default,
+                ],
+                'periodeBunga' => [
+                    'min' => (int) $request->periode_bunga_min,
+                    'max' => (int) $request->periode_bunga_max,
+                    'default' => (int) $request->periode_bunga_default,
+                ],
+                'sukuBungaTetap' => [
+                    'min' => (float) $request->suku_bunga_tetap_min,
+                    'max' => (float) $request->suku_bunga_tetap_max,
+                    'default' => (float) $request->suku_bunga_tetap_default,
+                    'step' => (float) $request->suku_bunga_tetap_step,
+                ],
+                'sukuBungaFloating' => [
+                    'min' => (float) $request->suku_bunga_floating_min,
+                    'max' => (float) $request->suku_bunga_floating_max,
+                    'default' => (float) $request->suku_bunga_floating_default,
+                    'step' => (float) $request->suku_bunga_floating_step,
+                ],
+            ];
+
+            \App\Models\CatalogSetting::set('kpr_config', json_encode($kprConfig), auth()->id());
+            return back()->with('success', 'Pengaturan simulasi KPR berhasil disimpan.');
+        })->name('cms.settings.kpr');
     });
 });
 

@@ -27,7 +27,7 @@ class AuthController extends Controller
 
         $credentials = $request->only('email', 'password');
 
-        if (Auth::attempt($credentials, true)) {
+        if (Auth::attempt($credentials, false)) {
             $request->session()->regenerate();
             return redirect()->intended('/home');
         }

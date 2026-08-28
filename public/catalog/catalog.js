@@ -307,7 +307,7 @@ let currentPage = 1;
 
 // Filter state
 const filters = {
-    proyek: "Semua Proyek",
+    proyek: "Semua Jenis Property",
     price: "Rentang Harga",
     luas: "Luas Bangunan",
     unit: "Semua Unit",
@@ -343,7 +343,7 @@ function renderCards() {
 
         // Filter proyek
         const proyekFilter =
-            filters.proyek === "Semua Proyek" || cardProyek === filters.proyek;
+            filters.proyek === "Semua Jenis Property" || cardProyek === filters.proyek;
 
         // Filter harga
         let priceFilter = true;
