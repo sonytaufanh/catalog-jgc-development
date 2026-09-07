@@ -140,7 +140,7 @@
         </div>
         <div class="login-right">
             <h1>Login</h1>
-            <p class="subtitle">Masuk ke akun CMS Anda.</p>
+            <p class="subtitle">Masuk ke akun Anda.</p>
 
             @if(session('error'))
                 <div class="error-msg">{{ session('error') }}</div>

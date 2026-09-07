@@ -10,8 +10,10 @@ class AuthController extends Controller
 {
     public function loginView(Request $request)
     {
-        // Kalau sudah login, langsung ke home
         if (Auth::check()) {
+            if (Auth::user()->role === 'sales') {
+                return redirect()->to('/');
+            }
             return redirect()->to('/home');
         }
 
@@ -29,6 +31,12 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials, false)) {
             $request->session()->regenerate();
+
+            $user = Auth::user();
+            if ($user->role === 'sales') {
+                return redirect()->to('/');
+            }
+
             return redirect()->intended('/home');
         }
 

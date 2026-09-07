@@ -69,5 +69,6 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         // Other middleware...
         'killa' => \App\Http\Middleware\KillaAuthenticate::class,
+        'block.sales' => \App\Http\Middleware\RedirectSalesToCatalog::class,
     ];
 }

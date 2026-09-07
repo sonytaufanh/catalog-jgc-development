@@ -25,6 +25,7 @@
                         <tr>
                             <th style="font-size:11px;text-transform:uppercase;color:#999;font-weight:600;">Nama</th>
                             <th style="font-size:11px;text-transform:uppercase;color:#999;font-weight:600;">Email</th>
+                            <th style="font-size:11px;text-transform:uppercase;color:#999;font-weight:600;">No. Telp</th>
                             <th style="font-size:11px;text-transform:uppercase;color:#999;font-weight:600;">Role</th>
                             <th style="font-size:11px;text-transform:uppercase;color:#999;font-weight:600;">Aksi</th>
                         </tr>
@@ -34,17 +35,20 @@
                             <tr>
                                 <td class="fw-medium">{{ $user->name }}</td>
                                 <td>{{ $user->email }}</td>
+                                <td>{{ $user->phone ?? '-' }}</td>
                                 <td>
                                     @if($user->role === 'super_admin')
                                         <span class="badge" style="background:#1a1a1a;color:#fff;font-size:11px;">Super Admin</span>
                                     @elseif($user->role === 'approval')
                                         <span class="badge" style="background:#e8f5e9;color:#2e7d32;font-size:11px;">Approval</span>
+                                    @elseif($user->role === 'sales')
+                                        <span class="badge" style="background:#e3f2fd;color:#1565c0;font-size:11px;">Sales</span>
                                     @else
                                         <span class="badge" style="background:#f5f5f5;color:#666;font-size:11px;">Admin</span>
                                     @endif
                                 </td>
                                 <td>
-                                    <button type="button" class="btn btn-sm btn-outline-primary me-1" onclick="openEditUser({{ $user->id }}, '{{ addslashes($user->name) }}', '{{ addslashes($user->email) }}', '{{ $user->role }}')"><i class="bi bi-pencil"></i></button>
+                                    <button type="button" class="btn btn-sm btn-outline-primary me-1" onclick="openEditUser({{ $user->id }}, '{{ addslashes($user->name) }}', '{{ addslashes($user->email) }}', '{{ addslashes($user->phone ?? '') }}', '{{ $user->role }}')"><i class="bi bi-pencil"></i></button>
                                     <button type="button" class="btn btn-sm btn-outline-warning me-1" onclick="openResetPw({{ $user->id }}, '{{ addslashes($user->name) }}')" title="Reset Password"><i class="bi bi-key"></i></button>
                                     @if($user->id !== Auth::id())
                                         <button type="button" class="btn btn-sm btn-outline-danger" onclick="openDeleteUser({{ $user->id }}, '{{ addslashes($user->name) }}')"><i class="bi bi-trash"></i></button>
@@ -82,10 +86,15 @@
                             <input type="email" name="user_email" class="form-control" required>
                         </div>
                         <div class="mb-3">
+                            <label class="form-label fw-medium">No. Telp</label>
+                            <input type="text" name="user_phone" class="form-control" placeholder="0812xxxxxxx">
+                        </div>
+                        <div class="mb-3">
                             <label class="form-label fw-medium">Role</label>
                             <select name="user_role" class="form-select">
                                 <option value="admin">Admin</option>
                                 <option value="approval">Approval</option>
+                                <option value="sales">Sales</option>
                                 @if(Auth::user()->role === 'super_admin')
                                     <option value="super_admin">Super Admin</option>
                                 @endif
@@ -121,10 +130,15 @@
                             <input type="email" name="user_email" id="editUserEmail" class="form-control" required>
                         </div>
                         <div class="mb-3">
+                            <label class="form-label fw-medium">No. Telp</label>
+                            <input type="text" name="user_phone" id="editUserPhone" class="form-control" placeholder="0812xxxxxxx">
+                        </div>
+                        <div class="mb-3">
                             <label class="form-label fw-medium">Role</label>
                             <select name="user_role" id="editUserRole" class="form-select">
                                 <option value="admin">Admin</option>
                                 <option value="approval">Approval</option>
+                                <option value="sales">Sales</option>
                                 @if(Auth::user()->role === 'super_admin')
                                     <option value="super_admin">Super Admin</option>
                                 @endif
@@ -178,10 +192,11 @@
 
 @push('script')
     <script>
-        function openEditUser(id, name, email, role) {
+        function openEditUser(id, name, email, phone, role) {
             document.getElementById('editUserId').value = id;
             document.getElementById('editUserName').value = name;
             document.getElementById('editUserEmail').value = email;
+            document.getElementById('editUserPhone').value = phone;
             document.getElementById('editUserRole').value = role;
             $('#editUserModal').modal('show');
         }

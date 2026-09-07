@@ -30,7 +30,7 @@ class StaffController extends Controller
         User::create([
             'name'     => $request->user_name,
             'email'    => $request->user_email,
-            'contact'  => $request->user_contact,
+            'phone'    => $request->user_phone,
             'password' => Hash::make($request->user_password ?? 'modern888'),
             'role'     => $request->user_role ?? 'admin',
         ]);
@@ -45,7 +45,7 @@ class StaffController extends Controller
         $data = [
             'name'    => $request->user_name,
             'email'   => $request->user_email,
-            'contact' => $request->user_contact,
+            'phone'   => $request->user_phone,
             'role'    => $request->user_role ?? $user->role,
         ];
 

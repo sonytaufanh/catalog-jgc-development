@@ -33,7 +33,7 @@ Route::view("/detailjg", 'catalog/detailjg');
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
-Route::group(['middleware' => ['auth']], function () {
+Route::group(['middleware' => ['auth', 'block.sales']], function () {
 
     Route::get('/admin', [App\Http\Controllers\HomeController::class, 'admin']);
     Route::get('/staff', [App\Http\Controllers\HomeController::class, 'index']);

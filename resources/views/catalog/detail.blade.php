@@ -327,18 +327,24 @@
                             <h3 class="font-poppins font-bold text-lg">Data Diri</h3>
                             <p class="text-sm text-gray-500 mb-4">Cantumkan data diri yang diperlukan.</p>
 
+                            @php $isSalesLogin = \Illuminate\Support\Facades\Auth::check() && \Illuminate\Support\Facades\Auth::user()->role === 'sales'; @endphp
                             <div class="mb-3">
                                 <label class="font-poppins font-medium text-sm block mb-1">Nama Sales</label>
-                                <div class="relative" id="salesDropdown">
-                                    <input type="text" id="salesSearchInput" autocomplete="off"
-                                        class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm bg-white outline-none focus:border-green-600"
-                                        placeholder="Ketik nama sales..."
-                                        oninput="filterSales()" onfocus="filterSales()">
-                                    <svg class="w-4 h-4 text-gray-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                                    <div id="salesDDList" class="hidden absolute top-full left-0 right-0 mt-1 bg-white border border-gray-200 rounded-xl shadow-lg z-50 overflow-hidden max-h-48 overflow-y-auto">
-                                    </div>
+                                @if($isSalesLogin)
+                                    <input type="text" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm bg-gray-50" value="{{ \Illuminate\Support\Facades\Auth::user()->name }}" readonly>
                                     <input type="hidden" id="shareSalesId" value="">
-                                </div>
+                                @else
+                                    <div class="relative" id="salesDropdown">
+                                        <input type="text" id="salesSearchInput" autocomplete="off"
+                                            class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm bg-white outline-none focus:border-green-600"
+                                            placeholder="Ketik nama sales..."
+                                            oninput="filterSales()" onfocus="filterSales()">
+                                        <svg class="w-4 h-4 text-gray-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                                        <div id="salesDDList" class="hidden absolute top-full left-0 right-0 mt-1 bg-white border border-gray-200 rounded-xl shadow-lg z-50 overflow-hidden max-h-48 overflow-y-auto">
+                                        </div>
+                                        <input type="hidden" id="shareSalesId" value="">
+                                    </div>
+                                @endif
                             </div>
                             <div class="mb-3">
                                 <label class="font-poppins font-medium text-sm block mb-1">Nama Customer</label>
@@ -348,7 +354,7 @@
                                 <label class="font-poppins font-medium text-sm block mb-1">Nomor Customer</label>
                                 <div class="flex items-center border rounded-lg overflow-hidden">
                                     <span class="px-3 py-2 bg-gray-100 text-sm text-gray-600 font-medium">+62</span>
-                                    <input type="text" id="shareCustomerPhone" class="flex-1 px-3 py-2 text-sm outline-none" placeholder="81234567890">
+                                    <input type="text" id="shareCustomerPhone" class="flex-1 px-3 py-2 text-sm outline-none" placeholder="81234567890" maxlength="13" oninput="this.value=this.value.replace(/\D/g,'')">
                                 </div>
                             </div>
                             <button onclick="submitShare()" class="w-full py-3 rounded-xl text-white font-poppins font-medium text-sm" style="background:#3a7d44;">Submit</button>
@@ -380,11 +386,30 @@
 
                 <script>
                     let salesData = [];
+                    const isSalesLogin = {{ \Illuminate\Support\Facades\Auth::check() && \Illuminate\Support\Facades\Auth::user()->role === 'sales' ? 'true' : 'false' }};
+                    const salesUserPhone = '{{ \Illuminate\Support\Facades\Auth::check() ? \Illuminate\Support\Facades\Auth::user()->phone : '' }}';
+                    const salesUserName = '{{ \Illuminate\Support\Facades\Auth::check() ? \Illuminate\Support\Facades\Auth::user()->name : '' }}';
+
+                    function normalizePhone(phone) {
+                        if (!phone) return '';
+                        return phone.replace(/^[\+]?62/, '').replace(/^0/, '').replace(/[\s\-]/g, '');
+                    }
 
                     // Load sales list
                     fetch('/api/sales').then(r=>r.json()).then(data => {
                         salesData = data;
-                        renderSalesList('');
+                        if (isSalesLogin) {
+                            const normUserPhone = normalizePhone(salesUserPhone);
+                            let matched = normUserPhone ? salesData.find(s => normalizePhone(s.phone) === normUserPhone) : null;
+                            if (!matched) {
+                                matched = salesData.find(s => s.name.toLowerCase() === salesUserName.toLowerCase());
+                            }
+                            if (matched) {
+                                document.getElementById('shareSalesId').value = matched.id;
+                            }
+                        } else if (!isSalesLogin) {
+                            renderSalesList('');
+                        }
                     });
 
                     function renderSalesList(query) {
@@ -433,8 +458,13 @@
                         const customerName = document.getElementById('shareCustomerName').value;
                         const customerPhone = document.getElementById('shareCustomerPhone').value;
 
-                        if (!salesId || !customerName || !customerPhone) {
+                        if ((!salesId && !isSalesLogin) || !customerName || !customerPhone) {
                             alert('Lengkapi semua data');
+                            return;
+                        }
+
+                        if (!/^\d{1,13}$/.test(customerPhone)) {
+                            alert('Nomor customer hanya boleh angka, maksimal 13 digit');
                             return;
                         }
 
@@ -443,7 +473,8 @@
                             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                             body: JSON.stringify({
                                 product_uuid: '{{ $product->uuid ?? $product->parent_id }}',
-                                sales_id: parseInt(salesId),
+                                sales_id: salesId ? parseInt(salesId) : 0,
+                                sales_name: !salesId ? salesUserName : '',
                                 sales_phone: '',
                                 customer_name: customerName,
                                 customer_phone: '+62' + customerPhone.replace(/^0/, ''),
@@ -494,9 +525,11 @@
                         document.getElementById('shareStep2').classList.add('hidden');
                         document.getElementById('shareCustomerName').value = '';
                         document.getElementById('shareCustomerPhone').value = '';
-                        document.getElementById('shareSalesId').value = '';
-                        document.getElementById('salesSearchInput').value = '';
-                        document.getElementById('salesDDList').classList.add('hidden');
+                        if (!isSalesLogin) {
+                            document.getElementById('shareSalesId').value = '';
+                            document.getElementById('salesSearchInput').value = '';
+                            document.getElementById('salesDDList').classList.add('hidden');
+                        }
                     });
                 </script>
 

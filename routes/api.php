@@ -27,9 +27,10 @@ Route::post('/share', function (Request $request) {
     $request->validate([
         'product_uuid' => 'required|string',
         'sales_id' => 'required|integer',
+        'sales_name' => 'nullable|string|max:255',
         'sales_phone' => 'nullable|string',
         'customer_name' => 'required|string|max:255',
-        'customer_phone' => 'required|string|max:50',
+        'customer_phone' => 'required|string|max:16|regex:/^\+62\d{1,13}$/',
     ]);
 
     // Check duplicate phone globally (1 customer = 1 nomor, regardless of product)
@@ -41,10 +42,18 @@ Route::post('/share', function (Request $request) {
     $code = strtolower(\Illuminate\Support\Str::random(8));
     $sales = App\Models\Sales::find($request->sales_id);
 
+    // If sales_id is 0 but sales_name is provided, find or create the sales record
+    if (!$sales && $request->sales_name) {
+        $sales = App\Models\Sales::firstOrCreate(
+            ['name' => $request->sales_name],
+            ['phone' => $request->sales_phone ?? '', 'is_active' => 1]
+        );
+    }
+
     $link = App\Models\ShareLink::create([
         'code' => $code,
         'product_uuid' => $request->product_uuid,
-        'sales_id' => $request->sales_id,
+        'sales_id' => $sales ? $sales->id : 0,
         'sales_name' => $sales ? $sales->name : 'Unknown',
         'sales_phone' => $sales ? $sales->phone : '',
         'customer_name' => $request->customer_name,

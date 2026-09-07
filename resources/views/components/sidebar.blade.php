@@ -83,6 +83,7 @@
             </style>
 
             <ul class="menu">
+                @if(Auth::user()->role !== 'sales')
                 <li class="sidebar-title">Menu</li>
 
                 <li class="sidebar-item {{ Request::is('admin') ? 'active' : '' }}">
@@ -163,15 +164,18 @@
                     </a>
                 </li>
                 @endif
+                @endif
 
                 <div class="sidebar-divider"></div>
 
+                @if(Auth::user()->role !== 'sales')
                 <li class="sidebar-item {{ Request::is('change-password') ? 'active' : '' }}">
                     <a href="{{ url('/change-password') }}" class="sidebar-link">
                         <i class="bi bi-key"></i>
                         <span>Ganti Password</span>
                     </a>
                 </li>
+                @endif
 
                 <li class="sidebar-item">
                     <a href="{{ url('/logout') }}" class="sidebar-link logout-link">
